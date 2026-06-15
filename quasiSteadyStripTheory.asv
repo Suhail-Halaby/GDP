@@ -1,0 +1,13 @@
+function quasiSteadyStripTheory(U,D_alpha,h,rho,chord,Cl_alpha)
+    % input contains alpha, h and their first order derivatives
+    % U is the streamwise component of the freestream velocity
+    % Sectional lift coeff.
+
+    % a -- distance of elastix axis nondimensionalized:
+    % X_ea/b
+
+    b = c/2;
+
+    L_sec = (rho * Cl_alpha * chord * U^2) * (alpha(1) + h(2) alpha(2))
+
+end

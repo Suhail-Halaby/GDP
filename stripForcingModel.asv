@@ -1,0 +1,19 @@
+function [F] =  stripForcingModel(freeNodeCoords,freeNodeDerivatives,flow_info,wing_info)
+   F = zeros(size(freeNodeCoords));
+   % for each node, uses displacement, and position derivatives
+   h = freeNodeCoords(:,2:6:end);
+   alpha = freeNodeCoords(:,4:6:end);
+   D_h = freeNodeDerivatives(:,2:6:end);
+   D_alpha = freeNodeDerivatives(:,4:6:end);
+   % constants
+   U = flow_info(1);
+   rho = flow_info(2);
+
+   chord = wing_info(1);
+   e = wing_info(2);
+   elemLength = wing_info(3);
+   % lift and moment
+   [L,M] = quasiSteadyStripTheory(e,U,alpha,D_alpha,D_h,rho,chord,Cl_alpha);
+   % force 
+   F(:,2:6)
+end
